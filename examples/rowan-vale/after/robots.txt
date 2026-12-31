@@ -1,0 +1,12 @@
+# Search and answer bots may read everything.
+User-agent: *
+Allow: /
+
+# Training crawlers: blocked. This is a choice, not a requirement.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://rowanvale.example/sitemap.xml

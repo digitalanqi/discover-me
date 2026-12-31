@@ -1,0 +1,282 @@
+{
+  "tool": "discover-me-audit",
+  "version": 1,
+  "target": "examples/rowan-vale/after",
+  "mode": "dir",
+  "score": 100,
+  "max": 100,
+  "groups": {
+    "access": {
+      "label": "Access: can agents reach the site",
+      "earned": 25,
+      "points": 25
+    },
+    "identity": {
+      "label": "Identity: who this is, in machine-readable form",
+      "earned": 25,
+      "points": 25
+    },
+    "readable": {
+      "label": "Readable: is the content there without JavaScript",
+      "earned": 25,
+      "points": 25
+    },
+    "proof": {
+      "label": "Proof and contact: can claims be checked and the person reached",
+      "earned": 25,
+      "points": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "robots",
+      "group": "access",
+      "title": "robots.txt exists",
+      "points": 5,
+      "earned": 5,
+      "status": "pass",
+      "detail": "Found.",
+      "fix": ""
+    },
+    {
+      "id": "answer-bots",
+      "group": "access",
+      "title": "Search and answer bots are not blocked",
+      "points": 8,
+      "earned": 8,
+      "status": "pass",
+      "detail": "None of the checked bots is blocked.",
+      "fix": ""
+    },
+    {
+      "id": "robots-sitemap",
+      "group": "access",
+      "title": "robots.txt points to the sitemap",
+      "points": 2,
+      "earned": 2,
+      "status": "pass",
+      "detail": "https://rowanvale.example/sitemap.xml",
+      "fix": ""
+    },
+    {
+      "id": "sitemap",
+      "group": "access",
+      "title": "sitemap.xml exists and lists pages",
+      "points": 5,
+      "earned": 5,
+      "status": "pass",
+      "detail": "3 URLs listed.",
+      "fix": ""
+    },
+    {
+      "id": "sitemap-pages",
+      "group": "access",
+      "title": "Every page in the sitemap loads",
+      "points": 5,
+      "earned": 5,
+      "status": "pass",
+      "detail": "All listed pages load.",
+      "fix": ""
+    },
+    {
+      "id": "title",
+      "group": "identity",
+      "title": "Home page title names the person and what they do",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "“Rowan Vale · Senior Product Designer at Northwind Health” (56 characters).",
+      "fix": ""
+    },
+    {
+      "id": "description",
+      "group": "identity",
+      "title": "Home page has a meta description",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "128 characters.",
+      "fix": ""
+    },
+    {
+      "id": "canonical",
+      "group": "identity",
+      "title": "Home page declares a canonical URL",
+      "points": 3,
+      "earned": 3,
+      "status": "pass",
+      "detail": "https://rowanvale.example/",
+      "fix": ""
+    },
+    {
+      "id": "lang",
+      "group": "identity",
+      "title": "Page language is declared",
+      "points": 2,
+      "earned": 2,
+      "status": "pass",
+      "detail": "en",
+      "fix": ""
+    },
+    {
+      "id": "person",
+      "group": "identity",
+      "title": "Structured data describes a Person with a name",
+      "points": 6,
+      "earned": 6,
+      "status": "pass",
+      "detail": "Person: Rowan Vale",
+      "fix": ""
+    },
+    {
+      "id": "job-title",
+      "group": "identity",
+      "title": "Structured data states a job title",
+      "points": 3,
+      "earned": 3,
+      "status": "pass",
+      "detail": "Senior Product Designer",
+      "fix": ""
+    },
+    {
+      "id": "same-as",
+      "group": "identity",
+      "title": "Structured data links to other profiles",
+      "points": 3,
+      "earned": 3,
+      "status": "pass",
+      "detail": "https://www.linkedin.com/in/example-rowan-vale, https://github.com/example-rowan-vale",
+      "fix": ""
+    },
+    {
+      "id": "text",
+      "group": "readable",
+      "title": "Home page text is present without JavaScript",
+      "points": 10,
+      "earned": 10,
+      "status": "pass",
+      "detail": "178 words in the raw HTML.",
+      "fix": ""
+    },
+    {
+      "id": "h1",
+      "group": "readable",
+      "title": "Home page has a main heading",
+      "points": 3,
+      "earned": 3,
+      "status": "pass",
+      "detail": "1 h1 element(s).",
+      "fix": ""
+    },
+    {
+      "id": "alt",
+      "group": "readable",
+      "title": "Images carry alt text",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "2 of 2 images have alt text.",
+      "fix": ""
+    },
+    {
+      "id": "name-visible",
+      "group": "readable",
+      "title": "The name in structured data also appears on the page",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "Visible.",
+      "fix": ""
+    },
+    {
+      "id": "job-visible",
+      "group": "readable",
+      "title": "The job title in structured data also appears on the page",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "3 of 3 title words are visible.",
+      "fix": ""
+    },
+    {
+      "id": "contact",
+      "group": "proof",
+      "title": "A contact method is readable",
+      "points": 6,
+      "earned": 6,
+      "status": "pass",
+      "detail": "An email address is readable.",
+      "fix": ""
+    },
+    {
+      "id": "profiles",
+      "group": "proof",
+      "title": "Links to public profiles",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "github.com, linkedin.com",
+      "fix": ""
+    },
+    {
+      "id": "same-as-visible",
+      "group": "proof",
+      "title": "Profiles in structured data are also visible links",
+      "points": 3,
+      "earned": 3,
+      "status": "pass",
+      "detail": "All sameAs URLs are linked on the site.",
+      "fix": ""
+    },
+    {
+      "id": "cv",
+      "group": "proof",
+      "title": "A CV or about page is linked from the home page",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "/cv/",
+      "fix": ""
+    },
+    {
+      "id": "work",
+      "group": "proof",
+      "title": "At least one page describes a piece of work in detail",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "1 page(s) with 150+ words, for example /work/intake-redesign/.",
+      "fix": ""
+    },
+    {
+      "id": "specifics",
+      "group": "proof",
+      "title": "The text contains concrete figures (heuristic)",
+      "points": 4,
+      "earned": 4,
+      "status": "pass",
+      "detail": "13 figures found, years excluded.",
+      "fix": ""
+    }
+  ],
+  "notes": [
+    "Training crawlers blocked by robots.txt: GPTBot, ClaudeBot, Google-Extended, CCBot. Blocking or allowing them is your choice and does not change the score."
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "words": 178,
+      "title": "Rowan Vale · Senior Product Designer at Northwind Health"
+    },
+    {
+      "path": "/cv/",
+      "words": 54,
+      "title": "CV · Rowan Vale, Senior Product Designer"
+    },
+    {
+      "path": "/work/intake-redesign/",
+      "words": 203,
+      "title": "Patient intake redesign · Rowan Vale"
+    }
+  ]
+}

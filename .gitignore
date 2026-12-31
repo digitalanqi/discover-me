@@ -1,0 +1,7 @@
+# Private extensions are never published.
+private/
+skills/discover-me/private/
+
+__pycache__/
+*.pyc
+.DS_Store
