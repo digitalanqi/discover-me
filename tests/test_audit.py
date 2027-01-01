@@ -109,6 +109,35 @@ class Rules(unittest.TestCase):
         self.assertEqual(check["status"], "partial")
         self.assertIn("/gone/", check["detail"])
 
+    def fake_site(self, pages, fail_times=None):
+        """Patch network access: pages maps URL to body, fail_times maps URL to failures before success."""
+        fail_times = dict(fail_times or {})
+
+        def fetch(_self, url):
+            if fail_times.get(url, 0) > 0:
+                fail_times[url] -= 1
+                return (0, ""), "timed out"
+            return ((200, pages[url]), None) if url in pages else ((404, ""), None)
+
+        original, pause = audit.Site._fetch, audit.RETRY_PAUSE
+        audit.Site._fetch, audit.RETRY_PAUSE = fetch, 0
+        self.addCleanup(lambda: (setattr(audit.Site, "_fetch", original), setattr(audit, "RETRY_PAUSE", pause)))
+
+    def test_a_failed_request_is_retried(self):
+        base = "https://a.example"
+        self.fake_site({base + "/": "<html><body><h1>x</h1></body></html>", base + "/robots.txt": "User-agent: *\nAllow: /\n"},
+                       fail_times={base + "/robots.txt": 2})
+        result = audit.run_audit(base)
+        self.assertEqual(by_id(result)["robots"]["status"], "pass")
+        self.assertEqual(result["unreachable"], [])
+
+    def test_an_unreachable_file_is_not_reported_as_missing(self):
+        base = "https://a.example"
+        self.fake_site({base + "/": "<html><body><h1>x</h1></body></html>"}, fail_times={base + "/robots.txt": 99})
+        result = audit.run_audit(base)
+        self.assertEqual(result["unreachable"], ["/robots.txt"])
+        self.assertIn("could not be fetched", by_id(result)["robots"]["detail"])
+        self.assertIn("incomplete", audit.render_markdown(result))
     def test_folder_without_home_page_is_an_error_not_a_score(self):
         with self.assertRaises(SystemExit):
             audit.run_audit(self.site({"notes.txt": "nothing here"}))

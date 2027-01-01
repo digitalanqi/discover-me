@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -174,6 +175,15 @@ class Page(HTMLParser):
         return found
 
 
+RETRIES = 3
+RETRY_PAUSE = 1.5
+
+
+def transient(status):
+    """Error text for a status that says nothing about whether the page exists."""
+    return f"HTTP status {status}" if status == 429 or status >= 500 else None
+
+
 class Site:
     def __init__(self, target):
         self.target = target
@@ -208,48 +218,53 @@ class Site:
                     with open(full, "rb") as handle:
                         result = (200, handle.read().decode("utf-8", "replace"))
         else:
-            request = urllib.request.Request(
-                self.origin + path,
-                headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
-            )
-            try:
-                with urllib.request.urlopen(request, timeout=20) as response:
-                    charset = response.headers.get_content_charset() or "utf-8"
-                    result = (response.status, response.read(3_000_000).decode(charset, "replace"))
-            except urllib.error.HTTPError as error:
-                result = (error.code, "")
-            except Exception as error:
-                # Python builds without root certificates (common on macOS) fail every
-                # HTTPS request; curl uses the system store and still verifies.
-                if "CERTIFICATE_VERIFY_FAILED" in str(error):
-                    result = self._curl(self.origin + path)
-                else:
-                    self.errors[path] = str(error)
-                    result = (0, "")
+            url = self.origin + path
+            result = (0, "")
+            for attempt in range(RETRIES):
+                result, error = self._fetch(url)
+                if not error:
+                    self.errors.pop(path, None)
+                    break
+                self.errors[path] = error
+                if attempt + 1 < RETRIES:
+                    time.sleep(RETRY_PAUSE * (attempt + 1))
         self.cache[path] = result
         return result
+
+    def _fetch(self, url):
+        """Return ((status, body), error). A set error means the answer is unknown, not a missing page."""
+        request = urllib.request.Request(
+            url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                charset = response.headers.get_content_charset() or "utf-8"
+                return (response.status, response.read(3_000_000).decode(charset, "replace")), None
+        except urllib.error.HTTPError as error:
+            return (error.code, ""), transient(error.code)
+        except Exception as error:
+            # Python builds without root certificates (common on macOS) fail every
+            # HTTPS request; curl uses the system store and still verifies.
+            if "CERTIFICATE_VERIFY_FAILED" in str(error):
+                return self._curl(url)
+            return (0, ""), str(error)
 
     def _curl(self, url):
         curl = shutil.which("curl")
         if not curl:
-            self.errors[url] = ("This Python cannot verify HTTPS certificates and curl is not installed. "
-                                "Install certificates for Python (on macOS run 'Install Certificates.command') or install curl.")
-            return (0, "")
+            return (0, ""), ("This Python cannot verify HTTPS certificates and curl is not installed. "
+                             "Install certificates for Python (on macOS run 'Install Certificates.command') or install curl.")
         try:
             done = subprocess.run(
                 [curl, "-sS", "-L", "--max-time", "20", "--max-filesize", "3000000", "-A", USER_AGENT,
                  "-H", "Accept: text/html,application/xhtml+xml,*/*;q=0.8", "-w", "\n%{http_code}", url],
                 capture_output=True, timeout=30)
         except Exception as error:
-            self.errors[url] = str(error)
-            return (0, "")
+            return (0, ""), str(error)
         body, _, code = done.stdout.decode("utf-8", "replace").rpartition("\n")
         if done.returncode != 0 or not code.strip().isdigit():
-            self.errors[url] = done.stderr.decode("utf-8", "replace").strip() or f"curl exited with {done.returncode}"
-            return (0, "")
+            return (0, ""), done.stderr.decode("utf-8", "replace").strip() or f"curl exited with {done.returncode}"
         status = int(code)
-        return (status, body if status == 200 else "")
-
+        return (status, body if status == 200 else ""), transient(status)
     def resolve(self, base_path, href):
         """Site-relative path for a same-site link, or None for anything else."""
         href = (href or "").strip()
@@ -286,6 +301,13 @@ def read_sitemap(site, path, depth=0):
     return True, True, [urllib.parse.urlsplit(loc).path or "/" for loc in locs]
 
 
+def unknown(site, path, missing):
+    """Detail text that separates 'the site has no such file' from 'the request failed'."""
+    if path in site.errors:
+        return f"{path} could not be fetched ({site.errors[path]}). This is a network failure, not a missing file."
+    return missing
+
+
 def check(group, cid, title, points, earned, detail, fix=""):
     earned = max(0, min(points, earned))
     status = "pass" if earned == points else ("fail" if earned == 0 else "partial")
@@ -303,7 +325,7 @@ def run_audit(target):
     robots_status, robots_body = site.get("/robots.txt")
     has_robots = robots_status == 200 and bool(robots_body.strip()) and "<html" not in robots_body.lower()
     checks.append(check("access", "robots", "robots.txt exists", 5, 5 if has_robots else 0,
-                        "Found." if has_robots else "No robots.txt was returned.",
+                        "Found." if has_robots else unknown(site, "/robots.txt", "No robots.txt was returned."),
                         "Add a robots.txt that states which crawlers may read the site and where the sitemap is."))
     parser = urllib.robotparser.RobotFileParser()
     parser.parse(robots_body.splitlines() if has_robots else [])
@@ -324,7 +346,7 @@ def run_audit(target):
     found, valid, sitemap_paths = read_sitemap(site, sitemap_path or "/sitemap.xml")
     checks.append(check("access", "sitemap", "sitemap.xml exists and lists pages", 5,
                         5 if (valid and sitemap_paths) else (2 if found else 0),
-                        f"{len(sitemap_paths)} URLs listed." if valid else ("Found but not valid XML." if found else "No sitemap was returned."),
+                        f"{len(sitemap_paths)} URLs listed." if valid else ("Found but not valid XML." if found else unknown(site, sitemap_path or "/sitemap.xml", "No sitemap was returned.")),
                         "Publish a sitemap.xml that lists every page you want found."))
     sitemap_pages = [p for p in dict.fromkeys(sitemap_paths) if is_html_path(p)][:MAX_PAGES]
     broken = [p for p in sitemap_pages if site.get(p)[0] != 200]
@@ -342,7 +364,7 @@ def run_audit(target):
     if home_status != 200:
         if site.mode == "dir":
             raise SystemExit(f"No index.html found in {site.root}. Point the audit at the folder that holds the home page.")
-        reason = site.errors.get("/") or site.errors.get(site.origin + "/") or f"HTTP status {home_status}"
+        reason = site.errors.get("/") or f"HTTP status {home_status}"
         raise SystemExit(f"Could not load {site.origin}/ ({reason}). No score was produced.")
     if site.mode == "dir" and not site.host and home.canonical:
         site.host = urllib.parse.urlsplit(home.canonical).netloc.lower() or None
@@ -475,6 +497,10 @@ def run_audit(target):
         if text and len(paths) > 1:
             notes.append(f"{len(paths)} pages share the title \u201c{text}\u201d: " + ", ".join(paths[:4]) + ".")
 
+    unreachable = sorted(site.errors)
+    if unreachable:
+        notes.insert(0, "This result is incomplete: " + ", ".join(unreachable[:6]) + " could not be fetched after "
+                     f"{RETRIES} attempts, so the checks that depend on them scored zero. Run the audit again.")
     groups = {}
     for key, label in GROUPS:
         items = [c for c in checks if c["group"] == key]
@@ -482,7 +508,7 @@ def run_audit(target):
     return {
         "tool": "discover-me-audit", "version": 1, "target": target, "mode": site.mode,
         "score": sum(c["earned"] for c in checks), "max": sum(c["points"] for c in checks),
-        "groups": groups, "checks": checks, "notes": notes,
+        "groups": groups, "checks": checks, "notes": notes, "unreachable": unreachable,
         "pages": [{"path": p, "words": pg.words, "title": " ".join(pg.title.split())} for p, pg in pages.items()],
     }
 
@@ -494,6 +520,8 @@ DISCLAIMER = ("This score measures whether an agent can reach, read and verify t
 
 def render_markdown(result):
     out = [f"# discover-me audit: {result['target']}", "", f"**Score: {result['score']} / {result['max']}**", ""]
+    if result.get("unreachable"):
+        out += ["**This result is incomplete.** Some requests failed, see Notes. Run the audit again.", ""]
     out += ["| Area | Score |", "|---|---|"]
     for key, _ in GROUPS:
         g = result["groups"][key]
