@@ -48,9 +48,9 @@ python3 scripts/audit.py audit <url-or-folder> --json before.json --md before.md
 
 Works on a live URL or a local folder. The checks and their fixes are explained in [references/checklist.md](references/checklist.md), together with manual checks the script cannot do (off-site profiles, PDF CVs, search engine registration, host settings).
 
-If a `private/` folder exists beside this file, read `private/README.md` now and follow it. It holds optional extensions that are not part of the public release.
+If a `private/` folder exists beside this file, read `private/README.md` now and follow it. It is a place for your own local additions and is never required.
 
-### 4. Gap table and proposal
+### 4. Diff and proposal
 
 Compare the intake targets with the mirror read:
 
@@ -61,7 +61,7 @@ Compare the intake targets with the mirror read:
 | Not mentioned, reader saw it | possible new direction | ask the owner |
 | Not wanted, reader saw it | positioning drift | tone down |
 
-Then present, in this order: the gap table, the inconsistencies and unverifiable claims the reader found, the audit score with failed checks, and a short list of proposed edits. For each edit state what changes, where, and why. Mark every statement that needs a fact only the owner knows.
+Then present, in this order: the diff, the inconsistencies and unverifiable claims the reader found, the audit score with failed checks, and a short list of proposed edits. For each edit state what changes, where, and why. Mark every statement that needs a fact only the owner knows.
 
 Treat inconsistencies (dates, titles, names, numbers that differ between pages) as the first priority. An agent that catches one discounts everything else.
 
@@ -82,7 +82,7 @@ python3 scripts/audit.py audit <url-or-folder> --json after.json
 python3 scripts/audit.py compare before.json after.json
 ```
 
-Repeat the mirror read on the edited copy with a fresh reader. Deliver the report using [references/report-template.md](references/report-template.md): score before and after, gap table before and after, what changed, what is still open, and what only the owner can do off-site.
+Repeat the mirror read on the edited copy with a fresh reader. Deliver the report using [references/report-template.md](references/report-template.md): score before and after, diff before and after, what changed, what is still open, and what only the owner can do off-site.
 
 ## Notes on judgement
 

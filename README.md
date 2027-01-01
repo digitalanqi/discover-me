@@ -13,7 +13,7 @@ Most GEO tools are made for companies and marketing teams. This one is for a sin
 1. **Asks what you want.** Which roles do you want to be found for, and which not?
 2. **Mirror read.** A fresh AI reader, who does not know your goals, reads only your site and reports which roles you look suited for, what it could not verify, and where your pages contradict each other.
 3. **Technical audit.** A script scores the site out of 100 across access, identity, readability, and proof and contact.
-4. **Gap table.** What you want, next to what an agent actually sees.
+4. **Diff.** What you want, line by line against what an agent actually sees.
 5. **Edits with consent.** Proposals first. Nothing changes until you approve, and your design and voice stay as they are.
 6. **Before and after report.** The same checks run again on the edited copy.
 
@@ -68,10 +68,6 @@ The score tells you whether an agent can reach, read and verify your site. It do
 - Stuff keywords or generate FAQ pages.
 
 An agent that evaluates a candidate also looks for manipulation. Being flagged costs more than not being found.
-
-## What is not in this repository
-
-The author keeps some extensions private: role-specific question banks, a harness that scores answers across several AI platforms, and host-specific rule packs. The public skill is complete without them. If a `private/` folder exists beside `SKILL.md`, the skill reads it; otherwise nothing is missing.
 
 ## Development
 

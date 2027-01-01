@@ -10,7 +10,7 @@ main{max-width:720px;margin:0 auto;padding:72px 24px}
 h1{font-size:56px;line-height:1.05;margin:0 0 24px}
 .tag{font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a5a2b}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
-.work img{width:100%;height:160px;background:#d9d2c3;display:block}
+.work img{width:100%;height:160px;object-fit:cover;background:#d9d2c3;display:block}
 a{color:#8a5a2b}
 </style>
 </head>
@@ -23,7 +23,7 @@ document.getElementById('app').innerHTML =
   '<p class="tag">Portfolio</p>' +
   '<h1>Rowan Vale</h1>' +
   '<p>I design calm software for stressful moments. Currently at Northwind Health in Lisbon.</p>' +
-  '<div class="work"><img src="work-1.png"><img src="work-2.png"></div>' +
+  '<div class="work"><img src="work-1.svg"><img src="work-2.svg"></div>' +
   '<p><span onclick="location.href=\'mailto:' + mail + '\'" style="cursor:pointer;text-decoration:underline">Say hello</span></p>';
 </script>
 </body>
