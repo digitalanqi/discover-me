@@ -155,7 +155,7 @@
       "points": 10,
       "earned": 10,
       "status": "pass",
-      "detail": "178 words in the raw HTML.",
+      "detail": "259 words in the raw HTML.",
       "fix": ""
     },
     {
@@ -175,7 +175,7 @@
       "points": 4,
       "earned": 4,
       "status": "pass",
-      "detail": "2 of 2 images have alt text.",
+      "detail": "4 of 4 images have alt text.",
       "fix": ""
     },
     {
@@ -255,27 +255,28 @@
       "points": 4,
       "earned": 4,
       "status": "pass",
-      "detail": "13 figures found, years excluded.",
+      "detail": "15 figures found, years excluded.",
       "fix": ""
     }
   ],
   "notes": [
     "Training crawlers blocked by robots.txt: GPTBot, ClaudeBot, Google-Extended, CCBot. Blocking or allowing them is your choice and does not change the score."
   ],
+  "unreachable": [],
   "pages": [
     {
       "path": "/",
-      "words": 178,
+      "words": 259,
       "title": "Rowan Vale · Senior Product Designer at Northwind Health"
     },
     {
       "path": "/cv/",
-      "words": 54,
+      "words": 66,
       "title": "CV · Rowan Vale, Senior Product Designer"
     },
     {
       "path": "/work/intake-redesign/",
-      "words": 203,
+      "words": 214,
       "title": "Patient intake redesign · Rowan Vale"
     }
   ]

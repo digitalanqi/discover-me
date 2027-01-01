@@ -5,6 +5,16 @@ Rowan Vale is a fictional product designer. Nothing here describes a real person
 - [`before/`](before): the portfolio as first built. It looks fine in a browser, but all of its text is drawn by JavaScript.
 - [`after/`](after): the same design after a discover-me pass.
 
+![The example portfolio home page](screenshot.png)
+
+Both versions look like this in a browser. What an agent reads from the home page is different:
+
+| | Before | After |
+|---|---|---|
+| Title | `Home` | `Rowan Vale · Senior Product Designer at Northwind Health` |
+| Description | none | who Rowan is, where, and what the site contains |
+| Body text | empty | the full page, from the headline to the contact address |
+
 ## Target roles (from the owner)
 
 - Wanted: senior or lead product designer, health or other regulated fields, Europe or remote.
@@ -73,7 +83,7 @@ Before, the reader could report only the page title, "Home". After, it quoted th
 |---|---|---|
 | `index.html` | Text moved from JavaScript into the HTML | Readable without running scripts |
 | `index.html` | Title, description, canonical, language, Person structured data | States who the page is about |
-| `index.html` | Email as a normal link, links to profiles and CV, image alt text | Contact and cross-checking |
+| `index.html` | Email as a normal link, links to profiles, the CV and the case study, image alt text | Contact and cross-checking |
 | `work/intake-redesign/` | New case study page | Evidence an agent can quote |
 | `cv/` | New HTML CV | Dates and titles in readable form |
 | `robots.txt`, `sitemap.xml` | New | Crawler policy and page list |

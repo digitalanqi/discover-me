@@ -7,30 +7,51 @@
 <meta name="description" content="Rowan Vale is a senior product designer in Lisbon who designs patient-facing software for clinics. Case studies, CV and contact.">
 <link rel="canonical" href="https://rowanvale.example/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rowan Vale","jobTitle":"Senior Product Designer","url":"https://rowanvale.example/","worksFor":{"@type":"Organization","name":"Northwind Health"},"address":{"@type":"PostalAddress","addressLocality":"Lisbon"},"sameAs":["https://www.linkedin.com/in/example-rowan-vale","https://github.com/example-rowan-vale"]}</script>
-<style>
-body{margin:0;font:18px/1.6 Georgia,serif;background:#f4f1ea;color:#1c1b19}
-main{max-width:720px;margin:0 auto;padding:72px 24px}
-h1{font-size:56px;line-height:1.05;margin:0 0 24px}
-.tag{font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a5a2b}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
-.work img{width:100%;height:160px;object-fit:cover;background:#d9d2c3;display:block}
-a{color:#8a5a2b}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-<p class="tag">Portfolio</p>
-<h1>Rowan Vale</h1>
-<p>I design calm software for stressful moments. I am a senior product designer at Northwind Health in Lisbon, where I lead design for the patient intake product used by 140 clinics.</p>
-<p>Before that I spent four years at a design studio working on booking and payment flows for transport companies. I do my own research and prototype in code, and I stay with a project until the numbers move.</p>
-<div class="work">
-<a href="/work/intake-redesign/"><img src="work-1.svg" alt="Patient intake form on a phone, showing three short steps instead of one long page"></a>
-<img src="work-2.svg" alt="Clinic dashboard listing the day's patients and which forms are complete">
+<!--body-->
+<div class="wrap">
+<nav class="nav"><a class="name" href="#top">Rowan Vale</a><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top">
+<p class="eyebrow">Senior product designer · Northwind Health · Lisbon</p>
+<h1>Calm software for <em>stressful</em> moments.</h1>
+<p class="lede">I am Rowan Vale. I lead design for the patient intake product at Northwind Health, used by 140 clinics. I do my own research, prototype in code, and stay with a project until the numbers move.</p>
+</header>
+<div class="facts">
+<div class="fact"><b>61% → 88%</b><span>patients who finish the intake form</span></div>
+<div class="fact"><b>6 min</b><span>saved at the front desk per new patient</span></div>
+<div class="fact"><b>140</b><span>clinics using the redesigned flow</span></div>
 </div>
-<p>The project I would show first is the <a href="/work/intake-redesign/">patient intake redesign</a>: completion went from 61% to 88% in three months, and front-desk staff saved about 6 minutes per patient.</p>
-<p>How I work: I start at the place where the product is used, not at the screen. I would rather watch ten people struggle with a form than read a hundred survey answers. I write down what I expect to change before I ship, and I check it afterwards.</p>
+<section id="work">
+<div class="sec-h"><h2>Selected work</h2><span>2019 to 2025</span></div>
+<div class="grid">
+<a class="card big" href="/work/intake-redesign/"><img src="img/intake.svg" alt="Patient intake form on a phone, split into three short steps, with a card photo step at the end"><div class="meta"><b>Patient intake redesign</b><span>Northwind Health · 2025</span></div><p>One long form became three short steps. Completion went from 61% to 88% in three months. Read the case study.</p></a>
+<div class="card"><img src="img/dayview.svg" alt="Clinic dashboard listing the day's patients and which forms are complete"><div class="meta"><b>Clinic day view</b><span>Northwind Health · 2024</span></div><p>A single screen that tells the front desk who is arriving and whose forms are still open.</p></div>
+<div class="card"><img src="img/ferry.svg" alt="Ferry ticket screen showing a crossing from Lisbon to Cacilhas"><div class="meta"><b>Ferry booking</b><span>Harbour Studio · 2021</span></div><p>Booking and payment for a river ferry operator, designed to work with one hand on a moving deck.</p></div>
+</div>
+</section>
+<section id="about">
+<div class="sec-h"><h2>About</h2><span>How I work</span></div>
+<div class="about">
+<img src="img/portrait.svg" alt="Illustrated portrait of Rowan Vale">
+<div>
+<p>I start at the place where the product is used, not at the screen. I would rather watch ten people struggle with a form than read a hundred survey answers. I write down what I expect to change before I ship, and I check it afterwards.</p>
+<p>Before Northwind I spent four years at a design studio working on booking and payment flows for transport companies.</p>
 <p>What I am looking for: a senior or lead product design role in health or another regulated field, in Europe or remote.</p>
-<p><a href="/cv/">CV</a> · <a href="mailto:rowan@rowanvale.example">rowan@rowanvale.example</a> · <a href="https://www.linkedin.com/in/example-rowan-vale">LinkedIn</a> · <a href="https://github.com/example-rowan-vale">GitHub</a></p>
-</main>
+<div class="rows">
+<div class="row"><span>2023 to now</span><div><b>Northwind Health</b>, Senior Product Designer</div></div>
+<div class="row"><span>2019 to 2023</span><div><b>Harbour Studio</b>, Product Designer</div></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer class="foot" id="contact"><div class="wrap">
+<h2>Say hello.</h2>
+<a class="mail" href="mailto:rowan@rowanvale.example">rowan@rowanvale.example</a>
+<div class="links"><a href="https://www.linkedin.com/in/example-rowan-vale">LinkedIn</a><a href="https://github.com/example-rowan-vale">GitHub</a><a href="/cv/">CV</a><span>Lisbon, Portugal</span></div>
+</div></footer>
+<!--/body-->
 </body>
 </html>

@@ -35,9 +35,9 @@
 
 | Check | Result | Points | Detail |
 |---|---|---|---|
-| Home page text is present without JavaScript | pass | 10/10 | 178 words in the raw HTML. |
+| Home page text is present without JavaScript | pass | 10/10 | 259 words in the raw HTML. |
 | Home page has a main heading | pass | 3/3 | 1 h1 element(s). |
-| Images carry alt text | pass | 4/4 | 2 of 2 images have alt text. |
+| Images carry alt text | pass | 4/4 | 4 of 4 images have alt text. |
 | The name in structured data also appears on the page | pass | 4/4 | Visible. |
 | The job title in structured data also appears on the page | pass | 4/4 | 3 of 3 title words are visible. |
 
@@ -50,7 +50,7 @@
 | Profiles in structured data are also visible links | pass | 3/3 | All sameAs URLs are linked on the site. |
 | A CV or about page is linked from the home page | pass | 4/4 | /cv/ |
 | At least one page describes a piece of work in detail | pass | 4/4 | 1 page(s) with 150+ words, for example /work/intake-redesign/. |
-| The text contains concrete figures (heuristic) | pass | 4/4 | 13 figures found, years excluded. |
+| The text contains concrete figures (heuristic) | pass | 4/4 | 15 figures found, years excluded. |
 
 ## Notes
 

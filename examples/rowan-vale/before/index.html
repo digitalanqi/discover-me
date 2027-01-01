@@ -4,27 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home</title>
-<style>
-body{margin:0;font:18px/1.6 Georgia,serif;background:#f4f1ea;color:#1c1b19}
-main{max-width:720px;margin:0 auto;padding:72px 24px}
-h1{font-size:56px;line-height:1.05;margin:0 0 24px}
-.tag{font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a5a2b}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
-.work img{width:100%;height:160px;object-fit:cover;background:#d9d2c3;display:block}
-a{color:#8a5a2b}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main id="app"></main>
+<div id="app"></div>
 <script>
 // Everything on this page is drawn by JavaScript.
 var mail = ['rowan', 'rowanvale.example'].join('@');
-document.getElementById('app').innerHTML =
-  '<p class="tag">Portfolio</p>' +
-  '<h1>Rowan Vale</h1>' +
-  '<p>I design calm software for stressful moments. Currently at Northwind Health in Lisbon.</p>' +
-  '<div class="work"><img src="work-1.svg"><img src="work-2.svg"></div>' +
-  '<p><span onclick="location.href=\'mailto:' + mail + '\'" style="cursor:pointer;text-decoration:underline">Say hello</span></p>';
+var page = "<div class=\"wrap\">\n<nav class=\"nav\"><a class=\"name\" href=\"#top\">Rowan Vale<\/a><div class=\"links\"><a href=\"#work\">Work<\/a><a href=\"#about\">About<\/a><a href=\"#contact\">Contact<\/a><\/div><\/nav>\n<header class=\"hero\" id=\"top\">\n<p class=\"eyebrow\">Senior product designer · Northwind Health · Lisbon<\/p>\n<h1>Calm software for <em>stressful<\/em> moments.<\/h1>\n<p class=\"lede\">I am Rowan Vale. I lead design for the patient intake product at Northwind Health, used by 140 clinics. I do my own research, prototype in code, and stay with a project until the numbers move.<\/p>\n<\/header>\n<div class=\"facts\">\n<div class=\"fact\"><b>61% → 88%<\/b><span>patients who finish the intake form<\/span><\/div>\n<div class=\"fact\"><b>6 min<\/b><span>saved at the front desk per new patient<\/span><\/div>\n<div class=\"fact\"><b>140<\/b><span>clinics using the redesigned flow<\/span><\/div>\n<\/div>\n<section id=\"work\">\n<div class=\"sec-h\"><h2>Selected work<\/h2><span>2019 to 2025<\/span><\/div>\n<div class=\"grid\">\n<div class=\"card big\"><img src=\"img/intake.svg\"><div class=\"meta\"><b>Patient intake redesign<\/b><span>Northwind Health · 2025<\/span><\/div><p>One long form became three short steps. Completion went from 61% to 88% in three months.<\/p><\/div>\n<div class=\"card\"><img src=\"img/dayview.svg\"><div class=\"meta\"><b>Clinic day view<\/b><span>Northwind Health · 2024<\/span><\/div><p>A single screen that tells the front desk who is arriving and whose forms are still open.<\/p><\/div>\n<div class=\"card\"><img src=\"img/ferry.svg\"><div class=\"meta\"><b>Ferry booking<\/b><span>Harbour Studio · 2021<\/span><\/div><p>Booking and payment for a river ferry operator, designed to work with one hand on a moving deck.<\/p><\/div>\n<\/div>\n<\/section>\n<section id=\"about\">\n<div class=\"sec-h\"><h2>About<\/h2><span>How I work<\/span><\/div>\n<div class=\"about\">\n<img src=\"img/portrait.svg\">\n<div>\n<p>I start at the place where the product is used, not at the screen. I would rather watch ten people struggle with a form than read a hundred survey answers. I write down what I expect to change before I ship, and I check it afterwards.<\/p>\n<p>Before Northwind I spent four years at a design studio working on booking and payment flows for transport companies.<\/p>\n<p>What I am looking for: a senior or lead product design role in health or another regulated field, in Europe or remote.<\/p>\n<div class=\"rows\">\n<div class=\"row\"><span>2023 to now<\/span><div><b>Northwind Health<\/b>, Senior Product Designer<\/div><\/div>\n<div class=\"row\"><span>2019 to 2023<\/span><div><b>Harbour Studio<\/b>, Product Designer<\/div><\/div>\n<\/div>\n<\/div>\n<\/div>\n<\/section>\n<\/div>\n<footer class=\"foot\" id=\"contact\"><div class=\"wrap\">\n<h2>Say hello.<\/h2>\n<a class=\"mail\" href=\"mailto:{{MAIL}}\">{{MAIL}}<\/a>\n<div class=\"links\"><a href=\"https://www.linkedin.com/in/example-rowan-vale\">LinkedIn<\/a><a href=\"https://github.com/example-rowan-vale\">GitHub<\/a><span>Lisbon, Portugal<\/span><\/div>\n<\/div><\/footer>";
+document.getElementById('app').innerHTML = page.split('{{MAIL}}').join(mail);
 </script>
 </body>
 </html>

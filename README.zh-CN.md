@@ -54,7 +54,9 @@ npx skills add digitalanqi/discover-me
 
 ## 示例
 
-[`examples/rowan-vale`](examples/rowan-vale) 是一位虚构设计师的作品集，包含改造前和改造后两个版本。两个版本的设计完全一样，分数从 **12 分升到 100 分**。原因是第一版的文字全部由 JavaScript 生成，而且没有 robots.txt、sitemap、结构化数据和可读的联系方式。
+[`examples/rowan-vale`](examples/rowan-vale) 是一位虚构设计师的作品集，包含改造前和改造后两个版本。两个版本在浏览器里看起来一样，分数从 **12 分升到 100 分**。原因是第一版的文字全部由 JavaScript 生成，而且没有 robots.txt、sitemap、结构化数据和可读的联系方式。
+
+![示例作品集首页](examples/rowan-vale/screenshot.png)
 
 ## 分数代表什么
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#d7e2e6"/>
+  <path d="M0 420c70-26 130-26 200 0s130 26 200 0 130-26 200 0 130 26 200 0v180H0z" fill="#c2d3d9"/>
+  <path d="M0 470c70-26 130-26 200 0s130 26 200 0 130-26 200 0 130 26 200 0v130H0z" fill="#aec4cc"/>
+  <g transform="translate(150 96)">
+    <rect width="500" height="300" rx="16" fill="#f6f4ef"/>
+    <rect x="34" y="34" width="70" height="9" rx="3" fill="#66706a"/>
+    <text x="34" y="100" font-family="Georgia,serif" font-size="44" fill="#17201c">Lisbon</text>
+    <text x="316" y="100" font-family="Georgia,serif" font-size="44" fill="#17201c">Cacilhas</text>
+    <path d="M190 86h96" stroke="#1f5a44" stroke-width="3"/><path d="M278 78l10 8-10 8" fill="none" stroke="#1f5a44" stroke-width="3"/>
+    <path d="M34 140h432" stroke="#d9d6cc" stroke-width="2" stroke-dasharray="8 7"/>
+    <g fill="#8b938c"><rect x="34" y="170" width="54" height="8" rx="3"/><rect x="190" y="170" width="54" height="8" rx="3"/><rect x="346" y="170" width="54" height="8" rx="3"/></g>
+    <g fill="#17201c"><rect x="34" y="190" width="90" height="14" rx="4"/><rect x="190" y="190" width="70" height="14" rx="4"/><rect x="346" y="190" width="80" height="14" rx="4"/></g>
+    <rect x="34" y="236" width="432" height="40" rx="20" fill="#1f5a44"/><rect x="214" y="252" width="72" height="8" rx="3" fill="#f6f4ef"/>
+  </g>
+</svg>

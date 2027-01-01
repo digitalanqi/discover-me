@@ -54,7 +54,9 @@ Then ask: "Use discover-me on my portfolio at https://your-site.com".
 
 ## Example
 
-[`examples/rowan-vale`](examples/rowan-vale) is a fictional designer's portfolio, before and after. The design is identical in both versions. The score goes from **12 to 100**, because the first version draws all of its text with JavaScript and has no robots.txt, sitemap, structured data or readable contact.
+[`examples/rowan-vale`](examples/rowan-vale) is a fictional designer's portfolio, before and after. Both versions look the same in a browser. The score goes from **12 to 100**, because the first version draws all of its text with JavaScript and has no robots.txt, sitemap, structured data or readable contact.
+
+![The example portfolio home page](examples/rowan-vale/screenshot.png)
 
 ## What the score means
 
