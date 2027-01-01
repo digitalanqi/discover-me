@@ -79,4 +79,4 @@ python3 -m unittest discover -s tests
 
 ## 许可证
 
-MIT。作者：[Digital Anqi](https://digitalanqi.com)。
+MIT。作者：[Digital Anqi](https://digitalanqi.com)、[qianyuans](https://github.com/qianyuans)。

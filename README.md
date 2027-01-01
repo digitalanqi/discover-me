@@ -79,4 +79,4 @@ python3 -m unittest discover -s tests
 
 ## License
 
-MIT. Made by [Digital Anqi](https://digitalanqi.com).
+MIT. Made by [Digital Anqi](https://digitalanqi.com) and [qianyuans](https://github.com/qianyuans).
