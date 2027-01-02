@@ -10,7 +10,8 @@ Date: <date>. Scope: <pages reviewed>. Edited copy: <path>. Published: no.
 ## Summary
 <Three sentences: where the site stood, what changed, what remains.>
 
-## Target roles (from the owner)
+## Targets (from the owner)
+- Found by: ...
 - Wanted: ...
 - Not wanted: ...
 
@@ -18,7 +19,7 @@ Date: <date>. Scope: <pages reviewed>. Edited copy: <path>. Published: no.
 <Paste the output of `audit.py compare before.json after.json`.>
 
 ## Mirror read, before and after
-| Role | Before | After | Target? |
+| What the reader named | Before | After | Target? |
 |---|---|---|---|
 
 Inconsistencies found: <n> before, <n> after.

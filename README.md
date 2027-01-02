@@ -4,14 +4,14 @@
 
 A skill for AI coding agents that checks whether **your personal site can be found, read and verified by other people's AI agents**, and helps you fix it without redesigning anything.
 
-It is built for one situation: a founder or recruiter asks their agent "find me people who fit this role". If your portfolio is the best evidence of what you can do, that agent has to be able to reach it, read it without running JavaScript, confirm who you are, and find a way to contact you.
+It is built for one situation: someone asks their agent "find me the right person for this". That someone may be a recruiter, a founder, a client, a partner or an investor. If your portfolio is the best evidence of what you can do, that agent has to be able to reach it, read it without running JavaScript, confirm who you are, and find a way to contact you.
 
 Most GEO tools are made for companies and marketing teams. This one is for a single person with a portfolio.
 
 ## What it does
 
-1. **Asks what you want.** Which roles do you want to be found for, and which not?
-2. **Mirror read.** A fresh AI reader, who does not know your goals, reads only your site and reports which roles you look suited for, what it could not verify, and where your pages contradict each other.
+1. **Asks what you want.** Who should find you (recruiters, founders, clients, partners, investors, press), what should they come to you for (a job, project work, consulting, a talk), and what do you not want to be matched to?
+2. **Mirror read.** A fresh AI reader, who does not know your goals, reads only your site and reports what people would come to you for, what it could not verify, and where your pages contradict each other.
 3. **Technical audit.** A script scores the site out of 100 across access, identity, readability, and proof and contact.
 4. **Diff.** What you want, line by line against what an agent actually sees.
 5. **Edits with consent.** Proposals first. Nothing changes until you approve, and your design and voice stay as they are.

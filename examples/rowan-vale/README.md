@@ -15,8 +15,9 @@ Both versions look like this in a browser. What an agent reads from the home pag
 | Description | none | who Rowan is, where, and what the site contains |
 | Body text | empty | the full page, from the headline to the contact address |
 
-## Target roles (from the owner)
+## Targets (from the owner)
 
+- Found by: founders and recruiters at health companies.
 - Wanted: senior or lead product designer, health or other regulated fields, Europe or remote.
 - Not wanted: visual or brand design roles.
 

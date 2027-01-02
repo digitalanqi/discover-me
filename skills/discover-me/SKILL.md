@@ -1,11 +1,11 @@
 ---
 name: discover-me
-description: Audits and improves a personal site or portfolio so that AI agents (recruiter agents, ChatGPT, Claude, Perplexity and similar) can find, read and verify the person behind it. Asks which roles the owner wants to be found for, runs an independent mirror read, scores the site with a script, proposes design-preserving edits that are applied only with consent, then reports before and after scores. Use when the user mentions GEO, AI search visibility, being found by a recruiter's agent, or wants a portfolio, CV site or personal homepage checked for AI readability.
+description: Audits and improves a personal site or portfolio so that AI agents (recruiter agents, ChatGPT, Claude, Perplexity and similar) can find, read and verify the person behind it. Asks who the owner wants to be found by and what for, runs an independent mirror read, scores the site with a script, proposes design-preserving edits that are applied only with consent, then reports before and after scores. Use when the user mentions GEO, AI search visibility, being found by a recruiter's agent, or wants a portfolio, CV site or personal homepage checked for AI readability.
 ---
 
 # discover-me
 
-Help one person's site answer the question an agent is asked on someone else's behalf: "find me people who fit this role, and tell me why."
+Help one person's site answer the question an agent is asked on someone else's behalf: "find me the right person for this, and tell me why." The asker may be a recruiter, a founder, a client, a partner, an investor or a journalist.
 
 Two stages decide the outcome, and they are scored separately:
 
@@ -22,11 +22,12 @@ Do the steps in order. Do not edit anything before step 5.
 
 Ask, in one short round:
 
-1. Which roles do you want to be found for? (2 to 4 titles, as a recruiter would type them.)
-2. Which roles do you not want to be matched to?
-3. Location, language or company-stage preferences that should be findable.
-4. What must not change (design, tone, specific pages) and what must stay private (customer names, numbers).
-5. Is this your own site? If it belongs to someone else, confirm that the owner agreed.
+1. Who do you want to be found by? (Recruiters, founders, clients, partners, investors, press. One to three.)
+2. What should they come to you for? (A full-time role, project work, consulting, a purchase, a talk. Phrase it as they would type it; for a job, give 2 to 4 titles.)
+3. What do you not want to be matched to?
+4. Location, language or company-stage preferences that should be findable.
+5. What must not change (design, tone, specific pages) and what must stay private (customer names, numbers).
+6. Is this your own site? If it belongs to someone else, confirm that the owner agreed.
 
 Record the answers. They are the target for everything that follows.
 
@@ -38,7 +39,7 @@ Export what a fetcher without JavaScript reads:
 python3 scripts/audit.py text <url-or-folder> --out /tmp/discover-me-text
 ```
 
-Give those text files to a reader that has **not** seen the intake answers: a fresh subagent if you can start one, otherwise a new session. Use the prompt in [references/mirror-read.md](references/mirror-read.md) unchanged. The reader must not know the target roles, or the result only repeats them.
+Give those text files to a reader that has **not** seen the intake answers: a fresh subagent if you can start one, otherwise a new session. Use the prompt in [references/mirror-read.md](references/mirror-read.md), filling in only who is asking (intake answer 1). The reader must not know what the owner wants to be found for, or the result only repeats it.
 
 ### 3. Technical audit
 
