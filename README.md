@@ -10,10 +10,10 @@ Most GEO tools are made for companies and marketing teams. This one is for a sin
 
 ## What it does
 
-1. **Asks what you want.** Who should find you (recruiters, founders, clients, partners, investors, press), what should they come to you for (a job, project work, consulting, a talk), and what do you not want to be matched to?
+1. **Asks what you want.** Who should find you (recruiters, founders, clients, partners, investors, press), what should they come to you for (a job, project work, consulting, a talk), and what must stay private or untouched? Three questions, one round.
 2. **Mirror read.** A fresh AI reader, who does not know your goals, reads only your site and reports what people would come to you for, what it could not verify, and where your pages contradict each other.
 3. **Technical audit.** A script scores the site out of 100 across access, identity, readability, and proof and contact.
-4. **Diff.** What you want, line by line against what an agent actually sees.
+4. **Diff.** What you want, line by line against what an agent actually sees. This is also when it asks what you would rather not be matched to, with the reader's list in front of you.
 5. **Edits with consent.** Proposals first. Nothing changes until you approve, and your design and voice stay as they are.
 6. **Before and after report.** The same checks run again on the edited copy.
 
@@ -22,7 +22,7 @@ Most GEO tools are made for companies and marketing teams. This one is for a sin
 Python 3.8 or newer, no dependencies.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/digitalanqi/discover-me.git
 cd discover-me
 python3 skills/discover-me/scripts/audit.py audit https://your-site.com
 ```
@@ -45,6 +45,8 @@ discover-me follows the open [Agent Skills](https://agentskills.io) format (a fo
 ```bash
 npx skills add digitalanqi/discover-me
 ```
+
+Add `-g` to install it for every project instead of only the current one.
 
 **By hand.** Copy the folder `skills/discover-me` into your agent's skills folder. Check your agent's documentation for the location.
 

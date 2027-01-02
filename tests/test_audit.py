@@ -59,6 +59,14 @@ class ExampleSites(unittest.TestCase):
             with open(os.path.join(tmp, "home.txt"), encoding="utf-8") as handle:
                 self.assertIn("Rowan Vale", handle.read())
 
+    def test_text_export_keeps_link_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            audit.dump_text(AFTER, tmp)
+            with open(os.path.join(tmp, "home.txt"), encoding="utf-8") as handle:
+                body = handle.read()
+            links = body.split("LINKS:\n", 1)[1]
+            self.assertRegex(links, r"- .+ -> (https?://|mailto:|/)\S+")
+
 
 class Rules(unittest.TestCase):
     def site(self, files):

@@ -13,7 +13,7 @@ The mirror read shows the owner how an agent that knows nothing about their goal
 ```text
 You are acting as an agent for <ASKER>. They asked you to evaluate a person
 using ONLY that person's website. The pages were exported as plain text
-(title, meta description, JSON-LD, body text) in the folder: <FOLDER>.
+(title, meta description, JSON-LD, body text, links) in the folder: <FOLDER>.
 Read every file completely. Do not use the web. Do not assume anything that is not
 stated in these files.
 

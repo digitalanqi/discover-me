@@ -23,17 +23,16 @@ Do the steps in order. Do not edit anything before step 5.
 Ask, in one short round:
 
 1. Who do you want to be found by? (Recruiters, founders, clients, partners, investors, press. One to three.)
-2. What should they come to you for? (A full-time role, project work, consulting, a purchase, a talk. Phrase it as they would type it; for a job, give 2 to 4 titles.)
-3. What do you not want to be matched to?
-4. Location, language or company-stage preferences that should be findable.
-5. What must not change (design, tone, specific pages) and what must stay private (customer names, numbers).
-6. Is this your own site? If it belongs to someone else, confirm that the owner agreed.
+2. What should they come to you for? (A full-time role, project work, consulting, a purchase, a talk. Phrase it as they would type it; for a job, give 2 to 4 titles. Add a location, language or company stage if it matters to you.)
+3. What must not change (design, tone, specific pages) and what must stay private (customer names, numbers)?
 
 Record the answers. They are the target for everything that follows.
 
+Do not ask whose site it is unless the URL clearly belongs to someone else. In that case, confirm that the owner agreed before going on.
+
 ### 2. Mirror read: what does an agent actually see?
 
-Export what a fetcher without JavaScript reads:
+Export what a fetcher without JavaScript reads. `scripts/audit.py` sits beside this file, so run the commands below from this skill's folder, or give the script's full path:
 
 ```bash
 python3 scripts/audit.py text <url-or-folder> --out /tmp/discover-me-text
@@ -61,6 +60,8 @@ Compare the intake targets with the mirror read:
 | Wanted, reader did not see it | evidence missing or unstated | main work |
 | Not mentioned, reader saw it | possible new direction | ask the owner |
 | Not wanted, reader saw it | positioning drift | tone down |
+
+The owner has not said yet what they do not want. Show them the reader's list of fits first, then ask which of these they would rather not be matched to. People answer this more easily about a concrete list than in the abstract. Record the answer with the other targets.
 
 Then present, in this order: the diff, the inconsistencies and unverifiable claims the reader found, the audit score with failed checks, and a short list of proposed edits. For each edit state what changes, where, and why. Mark every statement that needs a fact only the owner knows.
 

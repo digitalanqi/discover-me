@@ -576,10 +576,15 @@ def dump_text(target, out_dir):
         slug = page["path"].strip("/").replace("/", "_") or "home"
         slug = re.sub(r"[^A-Za-z0-9_.-]", "-", slug)
         path = os.path.join(out_dir, slug + ".txt")
+        links, seen = [], set()
+        for href, label in pg.links:
+            if href not in seen:
+                seen.add(href)
+                links.append(f"- {label or '(no text)'} -> {href}")
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(f"PATH: {page['path']}\nTITLE: {' '.join(pg.title.split())}\n"
                          f"META DESCRIPTION: {pg.description or ''}\nJSON-LD: {' '.join(' '.join(pg.jsonld).split())}\n\n"
-                         f"BODY TEXT:\n{pg.text_lines}\n")
+                         f"BODY TEXT:\n{pg.text_lines}\n\nLINKS:\n" + "\n".join(links) + "\n")
         written.append(path)
     return written
 
